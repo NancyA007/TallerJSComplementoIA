@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edu Track | Cursos de Tecnología para Devs en Colombia</title>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <header class="main-header" id="header">
+        <div class="header-container">
+            <a href="#hero" class="brand-logo">
+                <span class="logo-icon">&lt;/&gt;</span>
+                <span class="logo-text">Edu<span class="logo-highlight">Track</span></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#hero" class="nav-link">Inicio</a></li>
+                    <li class="nav-item"><a href="#stats" class="nav-link">Impacto</a></li>
+                    <li class="nav-item"><a href="#courses" class="nav-link">Cursos</a></li>
+                    <li class="nav-item"><a href="#benefits" class="nav-link">Metodología</a></li>
+                    <li class="nav-item"><a href="#testimonials" class="nav-link">Testimonios</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#admin-panel" class="btn btn-secondary">Panel CRUD</a>
+                <a href="#register" class="btn btn-primary">Regístrate gratis</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        <span class="badge-text">Plataforma EdTech #1 para Devs en Colombia 🇨🇴</span>
+                    </div>
+                    <h1 class="hero-title">Acelera tu carrera como desarrollador en Colombia</h1>
+                    <p class="hero-description">
+                        Aprende Frontend, Backend, DevOps y Data con proyectos reales del mercado local. Diseñado para desarrolladores Junior y Mid que buscan dar el salto profesional.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#courses" class="btn btn-primary btn-large">Explorar Cursos</a>
+                        <a href="#register" class="btn btn-outline btn-large">Crear Cuenta Gratis</a>
+                    </div>
+                    <div class="hero-guarantee">
+                        <span class="guarantee-icon">✓</span>
+                        <span class="guarantee-text">Sin contratos de permanencia • Cancela cuando quieras</span>
+                    </div>
+                </div>
+                <div class="hero-media">
+                    <img src="https://placehold.co/600x450/1e293b/6366f1?text=EduTrack+Dashboard+Preview" alt="Vista previa de la plataforma Edu Track" class="hero-image" width="600" height="450">
+                </div>
+            </div>
+        </section>
+
+        <!-- EMPRESAS / SOCIAL PROOF -->
+        <section class="partners-section" id="partners">
+            <div class="partners-container">
+                <p class="partners-label">Nuestros egresados trabajan en las mejores empresas tech de LATAM:</p>
+                <div class="partners-logos">
+                    <img src="https://placehold.co/140x40/1e293b/f8fafc?text=Rappi" alt="Logo de Rappi" class="partner-logo">
+                    <img src="https://placehold.co/140x40/1e293b/f8fafc?text=Mercado+Libre" alt="Logo de Mercado Libre" class="partner-logo">
+                    <img src="https://placehold.co/140x40/1e293b/f8fafc?text=Nu+Bank" alt="Logo de Nu Bank" class="partner-logo">
+                    <img src="https://placehold.co/140x40/1e293b/f8fafc?text=Bancolombia" alt="Logo de Bancolombia" class="partner-logo">
+                    <img src="https://placehold.co/140x40/1e293b/f8fafc?text=Globant" alt="Logo de Globant" class="partner-logo">
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO DE ESTADÍSTICAS -->
+        <section class="stats-section" id="stats">
+            <div class="stats-container">
+                <div class="section-header center">
+                    <h2 class="section-title">El impacto de nuestra comunidad</h2>
+                    <p class="section-subtitle">Resultados reales impulsando el talento tecnológico en Colombia.</p>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span class="stat-number">+1,200</span>
+                        <h3 class="stat-label">Estudiantes Activos</h3>
+                        <p class="stat-description">Desarrolladores formándose hoy en todo el país.</p>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-number">98%</span>
+                        <h3 class="stat-label">Satisfacción</h3>
+                        <p class="stat-description">Calificación promedio basada en evaluaciones reales.</p>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-number">+40</span>
+                        <h3 class="stat-label">Cursos Especializados</h3>
+                        <p class="stat-description">Rutas de aprendizaje alineadas a la demanda actual.</p>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-number">85%</span>
+                        <h3 class="stat-label">Tasa de Aumento Salarial</h3>
+                        <p class="stat-description">Reportado por egresados tras completas sus rutas.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO DE CURSOS, BÚSQUEDA Y FILTROS -->
+        <section class="courses-section" id="courses">
+            <div class="courses-container">
+                <div class="section-header">
+                    <h2 class="section-title">Catálogo de Cursos Destacados</h2>
+                    <p class="section-subtitle">Filtra, explora y gestiona los cursos diseñados para tu crecimiento profesional.</p>
+                </div>
+
+            <!-- Barra de Búsqueda y Filtros -->
+            <div class="courses-filter-bar">
+                <div class="search-box">
+                    <label for="course-search" class="visually-hidden">Buscar cursos</label>
+                    <input type="search" id="course-search" class="form-input search-input" placeholder="Buscar por título, tecnología o tema (ej. React, Node, SQL)...">
+                </div>
+                <div class="filter-group">
+                    <label for="category-filter" class="visually-hidden">Filtrar por categoría</label>
+                    <select id="category-filter" class="form-select">
+                        <option value="all">Todas las categorías</option>
+                        <option value="frontend">Frontend</option>
+                        <option value="backend">Backend</option>
+                        <option value="devops">DevOps & Cloud</option>
+                        <option value="data">Data & AI</option>
+                    </select>
+
+                    <label for="level-filter" class="visually-hidden">Filtrar por nivel</label>
+                    <select id="level-filter" class="form-select">
+                        <option value="all">Todos los niveles</option>
+                        <option value="junior">Junior</option>
+                        <option value="mid">Mid-Level</option>
+                        <option value="advanced">Avanzado</option>
+                    </select>
+                </div>
+            </div>
+
+        <!-- Grid Dinámico de Cursos (Inyectado / CRUD vía JavaScript) -->
+        <div class="courses-grid" id="courses-grid">
+          <!-- Curso Demo 1 -->
+          <article class="course-card" data-id="1">
+            <div class="course-card-header">
+              <img src="https://placehold.co/400x225/1e293b/06b6d4?text=Frontend+Architecture" alt="Curso de Arquitectura Frontend" class="course-thumbnail">
+              <span class="badge badge-category">Frontend</span>
+            </div>
+            <div class="course-card-body">
+              <div class="course-meta">
+                <span class="badge badge-level">Mid-Level</span>
+                <span class="course-duration">⏱️ 24 hrs</span>
+              </div>
+              <h3 class="course-title">Arquitectura Frontend Avanzada con Vanilla JS & Web Components</h3>
+              <p class="course-description">Domina el DOM, patrones de diseño sin frameworks, gestión de estado y rendimiento web optimizado.</p>
+              <div class="course-instructor">
+                <img src="https://placehold.co/40x40/334155/f8fafc?text=CR" alt="Foto de Carlos Rodríguez" class="instructor-avatar">
+                <span class="instructor-name">Carlos Rodríguez (Bogotá)</span>
+              </div>
+            </div>
+            <div class="course-card-footer">
+              <div class="course-price">
+                <span class="price-amount">$180.000 COP</span>
+              </div>
+              <div class="course-actions">
+                <button type="button" class="btn btn-secondary btn-sm btn-edit-course" data-id="1">Editar</button>
+                <button type="button" class="btn btn-danger btn-sm btn-delete-course" data-id="1">Eliminar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Curso Demo 2 -->
+          <article class="course-card" data-id="2">
+            <div class="course-card-header">
+              <img src="https://placehold.co/400x225/1e293b/10b981?text=Node.js+%26+Microservices" alt="Curso de Node.js y Microservicios" class="course-thumbnail">
+              <span class="badge badge-category">Backend</span>
+            </div>
+            <div class="course-card-body">
+              <div class="course-meta">
+                <span class="badge badge-level">Junior / Mid</span>
+                <span class="course-duration">⏱️ 32 hrs</span>
+              </div>
+              <h3 class="course-title">Microservicios Escalables con Node.js, Express y PostgreSQL</h3>
+              <p class="course-description">Aprende a diseñar APIs RESTful robustas, autenticación JWT y optimización de consultas SQL.</p>
+              <div class="course-instructor">
+                <img src="https://placehold.co/40x40/334155/f8fafc?text=AM" alt="Foto de Ana María Gómez" class="instructor-avatar">
+                <span class="instructor-name">Ana María Gómez (Medellín)</span>
+              </div>
+            </div>
+            <div class="course-card-footer">
+              <div class="course-price">
+                <span class="price-amount">$220.000 COP</span>
+              </div>
+              <div class="course-actions">
+                <button type="button" class="btn btn-secondary btn-sm btn-edit-course" data-id="2">Editar</button>
+                <button type="button" class="btn btn-danger btn-sm btn-delete-course" data-id="2">Eliminar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Curso Demo 3 -->
+          <article class="course-card" data-id="3">
+            <div class="course-card-header">
+              <img src="https://placehold.co/400x225/1e293b/6366f1?text=DevOps+Docker+AWS" alt="Curso de DevOps Docker y AWS" class="course-thumbnail">
+              <span class="badge badge-category">DevOps</span>
+            </div>
+            <div class="course-card-body">
+              <div class="course-meta">
+                <span class="badge badge-level">Mid-Level</span>
+                <span class="course-duration">⏱️ 28 hrs</span>
+              </div>
+              <h3 class="course-title">CI/CD, Docker y AWS para Desarrolladores Software</h3>
+              <p class="course-description">Pasa del código local a producción automatizada configurando pipelines, contenedores y la nube.</p>
+              <div class="course-instructor">
+                <img src="https://placehold.co/40x40/334155/f8fafc?text=DV" alt="Foto de David Vargas" class="instructor-avatar">
+                <span class="instructor-name">David Vargas (Cali)</span>
+              </div>
+            </div>
+            <div class="course-card-footer">
+              <div class="course-price">
+                <span class="price-amount">$250.000 COP</span>
+              </div>
+              <div class="course-actions">
+                <button type="button" class="btn btn-secondary btn-sm btn-edit-course" data-id="3">Editar</button>
+                <button type="button" class="btn btn-danger btn-sm btn-delete-course" data-id="3">Eliminar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- PANEL DE ADMINISTRACIÓN CRUD (Crear/Editar Cursos) -->
+        <div class="admin-panel" id="admin-panel">
+          <div class="admin-panel-header">
+            <h3 class="admin-panel-title">Gestor de Cursos (Panel de Control CRUD)</h3>
+            <p class="admin-panel-subtitle">Agrega o actualiza la oferta académica. Los cambios se guardan automáticamente en tu navegador (localStorage).</p>
+          </div>
+          <form id="course-form" class="course-form">
+            <input type="hidden" id="course-id" value="">
+            
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="course-title-input" class="form-label">Título del Curso *</label>
+                <input type="text" id="course-title-input" class="form-input" placeholder="Ej. Master en React & Next.js" required>
+              </div>
+
+              <div class="form-group">
+                <label for="course-category-input" class="form-label">Categoría *</label>
+                <select id="course-category-input" class="form-select" required>
+                  <option value="">Selecciona una categoría</option>
+                  <option value="frontend">Frontend</option>
+                  <option value="backend">Backend</option>
+                  <option value="devops">DevOps & Cloud</option>
+                  <option value="data">Data & AI</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="course-level-input" class="form-label">Nivel *</label>
+                <select id="course-level-input" class="form-select" required>
+                  <option value="">Selecciona el nivel</option>
+                  <option value="junior">Junior</option>
+                  <option value="mid">Mid-Level</option>
+                  <option value="advanced">Avanzado</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="course-duration-input" class="form-label">Duración (Horas) *</label>
+                <input type="number" id="course-duration-input" class="form-input" placeholder="Ej. 20" min="1" max="120" required>
+              </div>
+
+              <div class="form-group">
+                <label for="course-price-input" class="form-label">Precio en COP *</label>
+                <input type="text" id="course-price-input" class="form-input" placeholder="Ej. $200.000 COP" required>
+              </div>
+
+              <div class="form-group">
+                <label for="course-instructor-input" class="form-label">Instructor y Ciudad *</label>
+                <input type="text" id="course-instructor-input" class="form-input" placeholder="Ej. Felipe Silva (Ruta N, Medellín)" required>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="course-description-input" class="form-label">Descripción Breve *</label>
+                <textarea id="course-description-input" class="form-textarea" rows="3" placeholder="Explica los objetivos principales del curso..." required></textarea>
+              </div>
+            </div>
+
+            <div class="form-form-actions">
+              <button type="submit" id="btn-save-course" class="btn btn-primary">Guardar Curso</button>
+              <button type="button" id="btn-cancel-course" class="btn btn-outline" hidden>Cancelar Edición</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- METODOLOGÍA / BENEFICIOS -->
+    <section class="benefits-section" id="benefits">
+      <div class="benefits-container">
+        <div class="section-header center">
+          <h2 class="section-title">¿Por qué estudiar en Edu Track?</h2>
+          <p class="section-subtitle">Diseñado por desarrolladores sénior para catapultar tu carrera tecnológica.</p>
+        </div>
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon">🚀</div>
+            <h3 class="benefit-title">Proyectos de Código Real</h3>
+            <p class="benefit-description">Construye aplicaciones reales listas para integrar a tu portafolio en GitHub y presentar en entrevistas de trabajo.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">👨‍💻</div>
+            <h3 class="benefit-title">Mentores Senior Activos</h3>
+            <p class="benefit-description">Aprende de ingenieros de software que trabajan en las unicornios tech más destacadas de la región.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">🇨🇴</div>
+            <h3 class="benefit-title">Enfoque en Mercado Local</h3>
+            <p class="benefit-description">Contenidos y redes de contactos alineadas a los requerimientos y salarios del ecosistema tech colombiano.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">💬</div>
+            <h3 class="benefit-title">Comunidad Privada Discord</h3>
+            <p class="benefit-description">Accede a canales de resolución de dudas 24/7, code reviews semanales y ofertas de empleo exclusivas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS DE ESTUDIANTES -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="testimonials-container">
+        <div class="section-header center">
+          <h2 class="section-title">Historias de éxito de nuestra comunidad</h2>
+          <p class="section-subtitle">Conoce a desarrolladores que transformaron su perfil profesional con Edu Track.</p>
+        </div>
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-rating">★★★★★</div>
+            <blockquote class="testimonial-quote">
+              "El curso de Arquitectura Frontend me dio las bases sólidas que me faltaban. Pasé de ser Junior a conseguir mi primer rol Mid en Mercado Libre en solo 4 meses."
+            </blockquote>
+            <div class="testimonial-author">
+              <img src="https://placehold.co/50x50/334155/f8fafc?text=JS" alt="Foto de Julián Sánchez" class="author-avatar">
+              <div class="author-info">
+                <cite class="author-name">Julián Sánchez</cite>
+                <span class="author-role">Frontend Developer en Mercado Libre</span>
+                <span class="author-location">📍 Bogotá, Colombia</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-rating">★★★★★</div>
+            <blockquote class="testimonial-quote">
+              "Lo mejor es la comunidad en Discord y el feedback en código. Los mentores responden rápido y los proyectos te enfrentan a problemas reales de producción."
+            </blockquote>
+            <div class="testimonial-author">
+              <img src="https://placehold.co/50x50/334155/f8fafc?text=LM" alt="Foto de Laura Martínez" class="author-avatar">
+              <div class="author-info">
+                <cite class="author-name">Laura Martínez</cite>
+                <span class="author-role">Fullstack Dev en Startup FinTech</span>
+                <span class="author-location">📍 Medellín, Colombia</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-rating">★★★★★</div>
+            <blockquote class="testimonial-quote">
+              "El módulo de DevOps y Docker me permitió optimizar el despliegue en la empresa donde trabajo. El retorno de inversión de estos cursos es inmediato."
+            </blockquote>
+            <div class="testimonial-author">
+              <img src="https://placehold.co/50x50/334155/f8fafc?text=CP" alt="Foto de Camilo Parra" class="author-avatar">
+              <div class="author-info">
+                <cite class="author-name">Camilo Parra</cite>
+                <span class="author-role">Backend Engineer en Globant</span>
+                <span class="author-location">📍 Cali, Colombia</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE REGISTRO / LEAD CAPTURE -->
+    <section class="register-section" id="register">
+      <div class="register-container">
+        <div class="register-content">
+          <h2 class="register-title">Comienza a potenciar tu carrera hoy</h2>
+          <p class="register-description">
+            Crea tu cuenta gratuita para acceder a la primera lección de cada curso y recibir nuestro newsletter semanal con ofertas laborales tech en Colombia.
+          </p>
+          <ul class="register-benefits-list">
+            <li>✓ Acceso a cursos introductorios sin costo</li>
+            <li>✓ Boletín de empleos Junior & Mid semanales</li>
+            <li>✓ Invitación a masterclasses en vivo</li>
+          </ul>
+        </div>
+
+        <div class="register-form-box">
+          <form id="lead-register-form" class="register-form">
+            <h3 class="form-title">Crea tu cuenta de estudiante</h3>
+
+            <div class="form-group">
+              <label for="user-fullname" class="form-label">Nombre Completo *</label>
+              <input type="text" id="user-fullname" class="form-input" placeholder="Ej. Juan Pérez" required>
+            </div>
+
+            <div class="form-group">
+              <label for="user-email" class="form-label">Correo Electrónico *</label>
+              <input type="email" id="user-email" class="form-input" placeholder="juan@ejemplo.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="user-role" class="form-label">Rol Actual *</label>
+              <select id="user-role" class="form-select" required>
+                <option value="">Selecciona tu nivel/rol</option>
+                <option value="student">Estudiante Universitario / Autodidacta</option>
+                <option value="junior-dev">Desarrollador Junior (&lt; 2 años)</option>
+                <option value="mid-dev">Desarrollador Mid (2 - 5 años)</option>
+                <option value="other">Otro rol en tecnología</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="user-city" class="form-label">Ciudad de Residencia *</label>
+              <input type="text" id="user-city" class="form-input" placeholder="Ej. Bogotá, Medellín, Cali..." required>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="user-terms" class="form-checkbox" required>
+              <label for="user-terms" class="checkbox-label">Acepto los <a href="#terms" class="link-inline">Términos de servicio</a> y la <a href="#privacy" class="link-inline">Política de privacidad</a>.</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Unirme a Edu Track</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA / FOOTER -->
+  <footer class="main-footer" id="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="brand-logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            <span class="logo-text">Edu<span class="logo-highlight">Track</span></span>
+          </a>
+          <p class="footer-tagline">
+            La plataforma edtech colombiana para la nueva generación de ingenieros de software en Latinoamérica.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-column">
+            <h4 class="footer-heading">Cursos</h4>
+            <ul class="footer-links">
+              <li><a href="#courses" class="footer-link">Frontend Dev</a></li>
+              <li><a href="#courses" class="footer-link">Backend Node.js</a></li>
+              <li><a href="#courses" class="footer-link">DevOps & Cloud</a></li>
+              <li><a href="#courses" class="footer-link">Data Science</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4 class="footer-heading">Plataforma</h4>
+            <ul class="footer-links">
+              <li><a href="#stats" class="footer-link">Nosotros</a></li>
+              <li><a href="#benefits" class="footer-link">Metodología</a></li>
+              <li><a href="#testimonials" class="footer-link">Testimonios</a></li>
+              <li><a href="#admin-panel" class="footer-link">Panel CRUD</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4 class="footer-heading">Comunidad</h4>
+            <ul class="footer-links">
+              <li><a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="footer-link">Discord Servidor</a></li>
+              <li><a href="#register" class="footer-link">Boletín de Empleos</a></li>
+              <li><a href="#register" class="footer-link">Eventos Tech Bogotá</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; 2026 Edu Track Co. Todos los derechos reservados. Hecho con ❤️ en Colombia.
+        </p>
+        <div class="footer-legal">
+          <a href="#privacy" class="footer-legal-link">Privacidad</a>
+          <a href="#terms" class="footer-legal-link">Términos</a>
+          <a href="#cookies" class="footer-legal-link">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP (MÓVIL) -->
+    <a href="https://wa.me/573000000000" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+    </a>
+</body>
+</html>
