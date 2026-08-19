@@ -651,6 +651,90 @@ body.dashboard-body {
 }
 
 /* ==========================================================================
+   TRANSICIONES & ANIMACIONES JS (MENU HAMBURGUESA & SIDEBAR)
+   ========================================================================== */
+
+/* 1. Transición del Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -100%; /* Oculto por defecto en móvil */
+  width: var(--sidebar-width);
+  height: 100vh;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1rem;
+  z-index: 200;
+
+  /* Transición CSS de 0.3s solicitada */
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Estado activo activado por JS */
+.sidebar.sidebar-open {
+  left: 0;
+}
+
+/* 2. Overlay para cerrar al hacer tap afuera */
+.sidebar-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 190;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 3. Botón Hamburguesa & Animación a 'X' */
+.hamburger-btn {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 210;
+}
+
+.hamburger-line {
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-main);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+
+/* Transformación de 3 Barras -> 'X' */
+.hamburger-btn.active .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-btn.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-btn.active .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ==========================================================================
    8. RESPONSIVE DESIGN - BREAKPOINTS (@media)
    ========================================================================== */
 @media (min-width: 768px) {

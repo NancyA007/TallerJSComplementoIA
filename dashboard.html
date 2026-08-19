@@ -16,24 +16,23 @@
 </head>
 <body class="dashboard-body">
 
-  <!-- ============================================ -->
-  <!-- HEADER MÓVIL (Menú Hamburguesa)              -->
-  <!-- ============================================ -->
-  <header class="mobile-header">
-    <a href="#dashboard" class="brand-logo">
-      <span class="logo-icon">&lt;/&gt;</span>
-      <span class="logo-text">Edu<span class="logo-highlight">Track</span></span>
-    </a>
-    
-    <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
-    <label for="nav-toggle" class="hamburger-btn" aria-label="Abrir menú de navegación">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-    </label>
+  <!-- HEADER MÓVIL -->
+    <header class="mobile-header">
+        <a href="#dashboard" class="brand-logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            <span class="logo-text">Edu<span class="logo-highlight">Track</span></span>
+        </a>
+  
+      <!-- Botón accesible para JS -->
+       <button id="hamburger-btn" class="hamburger-btn" aria-label="Abrir menú" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
 
-    <label for="nav-toggle" class="sidebar-overlay"></label>
-  </header>
+  <!-- Backdrop / Overlay -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+</header>
 
   <!-- ============================================ -->
   <!-- SIDEBAR FIJO (240px)                         -->
@@ -291,6 +290,6 @@
     </section>
 
   </main>
-
+  <script src="dashboard.js"></script>
 </body>
 </html>
