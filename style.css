@@ -1,1065 +1,1057 @@
 /* ==========================================================================
-    1. IMPORTACIONES & VARIABLES (:ROOT)
-  ========================================================================== */
-  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+   1. VARIABLES CSS (:root) & RESET
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-  :root {
-    /* Paleta de Colores (Dark Tech Theme) */
-    --bg-dark: #0f172a;          /* Fondo principal (Slate 900) */
-    --bg-surface: #1e293b;       /* Contenedores y tarjetas (Slate 800) */
-    --bg-surface-hover: #334155; /* State hover / bordes (Slate 700) */
-    --bg-input: #0f172a;         /* Fondo para campos de texto */
+:root {
+  /* Colors - Dark Tech Theme */
+  --bg-dark: #0f172a;          /* Background principal */
+  --bg-card: #1e293b;          /* Superficie de tarjetas y módulos */
+  --bg-card-hover: #334155;    /* Hover de contenedores */
   
-    /* Colores de Acento (Tech Glow) */
-    --primary: #6366f1;          /* Indigo vibrante */
-    --primary-hover: #4f46e5;    /* Indigo oscuro */
-    --primary-glow: rgba(99, 102, 241, 0.25);
-    
-    --accent-cyan: #06b6d4;      /* Cían para Badges Tech */
-    --accent-green: #10b981;     /* Verde éxito / WhatsApp */
-    --accent-green-hover: #059669;
-    --accent-amber: #f59e0b;     /* Estrellas y alertas */
-    --accent-red: #ef4444;       /* Acciones de eliminación */
-    --accent-red-hover: #dc2626;
+  /* Brand / Accent Colors */
+  --primary: #6366f1;          /* Indigo vibrante */
+  --primary-hover: #4f46e5;    /* Indigo oscuro para hover */
+  --accent-cyan: #06b6d4;      /* Cían eléctrico para tags tech */
+  --accent-green: #10b981;     /* Verde para WhatsApp/Éxito/Satisfacción */
+  --accent-green-hover: #059669;
+  --accent-amber: #f59e0b;     /* Amarillo para valoraciones/estrellas */
   
-    /* Texto */
-    --text-main: #f8fafc;        /* Blanco alto contraste */
-    --text-muted: #94a3b8;       /* Gris claro secundario */
-    --text-inverse: #0f172a;     /* Texto para botones claros */
-  
-    /* Tipografía */
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-  
-    /* Espaciado Modular */
-    --space-xs: 0.5rem;   /* 8px */
-    --space-sm: 0.75rem;  /* 12px */
-    --space-md: 1rem;     /* 16px */
-    --space-lg: 1.5rem;   /* 24px */
-    --space-xl: 2.5rem;   /* 40px */
-    --space-2xl: 4rem;    /* 64px */
-  
-    /* Bordes y Sombras */
-    --radius-sm: 6px;
-    --radius-md: 12px;
-    --radius-lg: 20px;
-    --radius-full: 9999px;
-    
-    --border-subtle: 1px solid rgba(255, 255, 255, 0.08);
-    --border-focus: 1px solid var(--primary);
-    
-    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 20px var(--primary-glow);
-  
-    /* Transiciones */
-    --transition-fast: 0.2s ease;
-    --transition-normal: 0.3s ease;
-  }
-  
-  /* ==========================================================================
-      2. RESET Y ESTILOS BASE
-      ========================================================================== */
-   *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  
-  html {
-    scroll-behavior: smooth;
-    font-size: 100%;
-  }
-  
-  body {
-    font-family: var(--font-sans);
-    background-color: var(--bg-dark);
-    color: var(--text-main);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-  
-  img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-  }
-  
-  a {
-    color: var(--primary);
-    text-decoration: none;
-    transition: color var(--transition-fast);
-  }
-  
-  a:hover {
-    color: var(--primary-hover);
-  }
-  
-  ul {
-    list-style: none;
-  }
-  
-   /* Utilidad para accesibilidad */
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-  
-  /* ==========================================================================
-      3. COMPONENTES REUTILIZABLES (BOTONES, BADGES, INPUTS)
-    ========================================================================== */
-   /* Botones */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.65rem 1.25rem;
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    font-weight: 600;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    white-space: nowrap;
-    text-decoration: none;
-  }
-  
-  .btn-primary {
-    background-color: var(--primary);
-    color: var(--text-main);
-    box-shadow: var(--shadow-glow);
-  }
-  
-  .btn-primary:hover {
-    background-color: var(--primary-hover);
-    color: var(--text-main);
-    transform: translateY(-2px);
-  }
-  
-  .btn-secondary {
-    background-color: var(--bg-surface-hover);
-    color: var(--text-main);
-    border: var(--border-subtle);
-  }
-  
-  .btn-secondary:hover {
-    background-color: #475569;
-    color: var(--text-main);
-  }
-  
-  .btn-outline {
-    background-color: transparent;
-    color: var(--text-main);
-    border: 1px solid var(--primary);
-  }
-  
-  .btn-outline:hover {
-    background-color: var(--primary-glow);
-    color: var(--text-main);
-  }
-  
-  .btn-danger {
-    background-color: var(--accent-red);
-    color: var(--text-main);
-  }
-  
-  .btn-danger:hover {
-    background-color: var(--accent-red-hover);
-  }
-  
-  .btn-large {
-    padding: 0.85rem 1.75rem;
-    font-size: 1.05rem;
-  }
-  
-  .btn-sm {
-    padding: 0.35rem 0.75rem;
-    font-size: 0.85rem;
-  }
-  
-  .btn-full {
-    width: 100%;
-  }
-  
-   /* Badges y Tags */
-  .badge {
-    display: inline-block;
-    padding: 0.25rem 0.6rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    border-radius: var(--radius-full);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  
-  .badge-category {
-    background-color: rgba(6, 182, 212, 0.15);
-    color: var(--accent-cyan);
-    border: 1px solid rgba(6, 182, 212, 0.3);
-  }
-  
-  .badge-level {
-    background-color: rgba(99, 102, 241, 0.15);
-    color: var(--primary);
-    border: 1px solid rgba(99, 102, 241, 0.3);
-  }
-  
-   /* Campos de Formulario */
-  .form-group {
-    margin-bottom: var(--space-md);
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-  
-  .form-label {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--text-main);
-  }
-  
-  .form-input, .form-select, .form-textarea {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    background-color: var(--bg-input);
-    border: var(--border-subtle);
-    border-radius: var(--radius-sm);
-    color: var(--text-main);
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    transition: border-color var(--transition-fast);
-  }
-  
-  .form-input:focus, .form-select:focus, .form-textarea:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 2px var(--primary-glow);
-  }
-  
-  .form-textarea {
-    resize: vertical;
-  }
-  
-   /* Encabezados de Sección */
-  .section-header {
-    margin-bottom: var(--space-xl);
-  }
-  
-  .section-header.center {
-    text-align: center;
-  }
+  /* Text Colors */
+  --text-main: #f8fafc;        /* Blanco para títulos principales */
+  --text-muted: #94a3b8;       /* Gris claro para párrafos */
+  --border-color: #334155;     /* Bordes sutiles */
+
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing System */
+  --space-xs: 0.5rem;   /* 8px */
+  --space-sm: 1rem;     /* 16px */
+  --space-md: 1.5rem;   /* 24px */
+  --space-lg: 2.5rem;   /* 40px */
+  --space-xl: 4rem;     /* 64px */
+
+  /* UI Props */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --transition: all 0.3s ease;
+  --shadow-glow: 0 10px 30px -10px rgba(99, 102, 241, 0.3);
+}
+
+/* Reset básico */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Tipografía global */
+h1, h2, h3, h4 {
+  color: var(--text-main);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ==========================================================================
+   2. COMPONENTES REUTILIZABLES (BOTONES, BADGES, INPUTS)
+   ========================================================================== */
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.badge-primary {
+  background-color: rgba(99, 102, 241, 0.15);
+  color: var(--primary);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.badge-accent {
+  background-color: rgba(6, 182, 212, 0.15);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+/* Text Highlights */
+.text-gradient {
+  background: linear-gradient(135deg, #818cf8 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--primary);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+  border-color: var(--text-main);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-small {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+.btn-large {
+  padding: 0.9rem 1.75rem;
+  font-size: 1rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Inputs y Form Control */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-input,
+.form-select,
+.search-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-input:focus,
+.form-select:focus,
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Header de Secciones Generales */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  margin-bottom: var(--space-lg);
+}
+
+.section-title {
+  font-size: 1.75rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  max-width: 600px;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   3. HEADER & NAVEGACIÓN
+   ========================================================================== */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--space-sm);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.logo-icon {
+  color: var(--primary);
+  font-family: var(--font-mono);
+}
+
+.logo-highlight {
+  color: var(--accent-cyan);
+}
+
+/* Ocultar menú largo en móvil por defecto */
+.main-nav {
+  display: none;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   4. HERO SECTION
+   ========================================================================== */
+.hero-section {
+  padding: var(--space-lg) var(--space-sm);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.hero-title {
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+}
+
+.hero-description {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: var(--space-xs);
+}
+
+.hero-trust-metrics {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-color);
+}
+
+.avatar-stack {
+  display: flex;
+}
+
+.avatar-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-dark);
+  margin-left: -10px;
+}
+
+.avatar-img:first-child {
+  margin-left: 0;
+}
+
+.trust-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.trust-text strong {
+  color: var(--text-main);
+}
+
+/* Preview de Código */
+.code-preview-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.window-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.75rem 1rem;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dot-red { background-color: #ef4444; }
+.dot-yellow { background-color: #f59e0b; }
+.dot-green { background-color: #10b981; }
+
+.window-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.window-body {
+  padding: var(--space-sm);
+  overflow-x: auto;
+}
+
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.code-keyword { color: var(--primary); }
+.code-string { color: var(--accent-cyan); }
+
+/* ==========================================================================
+   5. EMPRESAS / PRUEBA SOCIAL
+   ========================================================================== */
+.companies-section {
+  padding: var(--space-md) var(--space-sm);
+  background-color: rgba(30, 41, 59, 0.3);
+  border-y: 1px solid var(--border-color);
+}
+
+.companies-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.companies-title {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-md);
+}
+
+.companies-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.company-logo {
+  opacity: 0.6;
+  filter: grayscale(100%);
+  transition: var(--transition);
+  max-height: 32px;
+}
+
+.company-logo:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+/* ==========================================================================
+   6. ESTADÍSTICAS
+   ========================================================================== */
+.stats-section {
+  padding: var(--space-xl) var(--space-sm);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+.stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  display: block;
+}
+
+.stat-label {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.stat-description {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   7. CATÁLOGO DE CURSOS
+   ========================================================================== */
+.courses-section {
+  padding: var(--space-xl) var(--space-sm);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.courses-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.course-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.course-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.course-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.course-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.course-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: rgba(15, 23, 42, 0.85);
+  color: var(--accent-cyan);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.course-body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.course-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.course-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.course-description {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-md);
+  flex-grow: 1;
+}
+
+.course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-color);
+}
+
+.course-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.currency {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.amount {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   8. BENEFICIOS Y METODOLOGÍA
+   ========================================================================== */
+.benefits-section {
+  padding: var(--space-xl) var(--space-sm);
+  background-color: rgba(30, 41, 59, 0.2);
+}
+
+.benefits-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.benefit-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.benefit-card:hover {
+  border-color: var(--accent-cyan);
+}
+
+.benefit-icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-xs);
+}
+
+.benefit-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.benefit-description {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   9. TESTIMONIOS
+   ========================================================================== */
+.testimonials-section {
+  padding: var(--space-xl) var(--space-sm);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.testimonial-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.testimonial-rating {
+  color: var(--accent-amber);
+  letter-spacing: 2px;
+}
+
+.testimonial-quote {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  font-style: italic;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.author-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.author-name {
+  font-size: 0.95rem;
+}
+
+.author-role {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   10. FORMULARIO DE REGISTRO & LOGIN
+   ========================================================================== */
+.forms-section {
+  padding: var(--space-xl) var(--space-sm);
+  background-color: rgba(30, 41, 59, 0.4);
+}
+
+.forms-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.form-wrapper {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+}
+
+.form-wrapper-secondary {
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.form-header {
+  margin-bottom: var(--space-md);
+}
+
+.form-title {
+  font-size: 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.form-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-actions-secondary {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-sm);
+}
+
+.forgot-password-link {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.forgot-password-link:hover {
+  color: var(--primary);
+}
+
+.form-disclaimer {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+/* ==========================================================================
+   11. FOOTER
+   ========================================================================== */
+.main-footer {
+  background-color: rgba(15, 23, 42, 0.95);
+  border-top: 1px solid var(--border-color);
+  padding: var(--space-xl) var(--space-sm) var(--space-md);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-description {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  max-width: 320px;
+}
+
+.footer-location {
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+}
+
+.footer-links-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.footer-heading {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-link {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.footer-link:hover {
+  color: var(--primary);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-legal {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.legal-link:hover {
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   12. BOTÓN FLOTANTE WHATSAPP (MÓVIL)
+   ========================================================================== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  background-color: var(--accent-green);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+  z-index: 999;
+  transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+  background-color: var(--accent-green-hover);
+  transform: scale(1.1);
+}
+
+.whatsapp-icon {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+
+/* ==========================================================================
+   13. RESPONSIVE DESIGN - BREAKPOINTS (@media)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   BREAKPOINT 1: Tablet / Pantallas Medianas (>= 768px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
   
   .section-title {
-    font-size: 1.8rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    margin-bottom: var(--space-xs);
-    background: linear-gradient(135deg, #ffffff 0%, var(--text-muted) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 2.25rem;
   }
-  
-  .section-subtitle {
+
+  /* Header */
+  .main-nav {
+    display: block;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
     color: var(--text-muted);
-    font-size: 1rem;
+    font-weight: 500;
   }
-  
-  /* ==========================================================================
-      4. LAYOUT Y SECCIONES
-      ========================================================================== */
-  
-   /* HEADER / NAV */
-  .main-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background-color: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: var(--border-subtle);
-  }
-  
-  .header-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem var(--space-md);
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
-  .brand-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 800;
-    font-size: 1.25rem;
+
+  .nav-link:hover {
     color: var(--text-main);
   }
-  
-  .logo-icon {
-    font-family: var(--font-mono);
-    color: var(--primary);
+
+  /* Hero */
+  .hero-cta-group {
+    flex-direction: row;
   }
-  
-  .logo-highlight {
-    color: var(--accent-cyan);
+
+  .hero-title {
+    font-size: 3rem;
   }
-  
-  .main-nav {
-     display: none; /* Oculto en móvil por defecto */
+
+  /* Grids a 2 Columnas */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
-  
-  .header-actions {
-    display: flex;
-    gap: var(--space-xs);
+
+  .courses-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
-  
-   /* HERO SECTION */
-  .hero-section {
-    padding: var(--space-xl) var(--space-md);
-    background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 50%);
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .forms-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Filtros Cursos */
+  .courses-filter-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .search-box {
+    width: 320px;
+  }
+
+  /* Footer */
+  .footer-links-group {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BREAKPOINT 2: Desktop / Pantallas Grandes (>= 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
   
   .hero-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xl);
-  }
-  
-  .hero-badge {
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
-    gap: 0.5rem;
-    background-color: rgba(255, 255, 255, 0.05);
-    border: var(--border-subtle);
-    padding: 0.35rem 0.85rem;
-    border-radius: var(--radius-full);
-    font-size: 0.8rem;
-    margin-bottom: var(--space-md);
   }
-  
-  .badge-dot {
-    width: 8px;
-    height: 8px;
-    background-color: var(--accent-green);
-    border-radius: 50%;
-    box-shadow: 0 0 8px var(--accent-green);
-  }
-  
+
   .hero-title {
-    font-size: 2.25rem;
-    font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: var(--space-md);
-    letter-spacing: -1px;
+    font-size: 3.5rem;
   }
-  
-  .hero-description {
-    font-size: 1.05rem;
-    color: var(--text-muted);
-    margin-bottom: var(--space-lg);
-  }
-  
-  .hero-actions {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-lg);
-  }
-  
-  .hero-guarantee {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-  }
-  
-  .guarantee-icon {
-    color: var(--accent-green);
-    font-weight: bold;
-  }
-  
-  .hero-image {
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lg);
-    border: var(--border-subtle);
-  }
-  
-   /* PARTNERS / PRUEBA SOCIAL */
-  .partners-section {
-    padding: var(--space-lg) var(--space-md);
-    border-top: var(--border-subtle);
-    border-bottom: var(--border-subtle);
-    background-color: rgba(30, 41, 59, 0.3);
-  }
-  
-  .partners-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    text-align: center;
-  }
-  
-  .partners-label {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: var(--space-md);
-  }
-  
-  .partners-logos {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: var(--space-lg);
-  }
-  
-  .partner-logo {
-    opacity: 0.6;
-    filter: grayscale(100%);
-    transition: all var(--transition-fast);
-  }
-  
-  .partner-logo:hover {
-    opacity: 1;
-    filter: grayscale(0%);
-  }
-  
-   /* ESTADÍSTICAS */
-  .stats-section {
-    padding: var(--space-2xl) var(--space-md);
-  }
-  
-  .stats-container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
+
   .stats-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-md);
+    grid-template-columns: repeat(4, 1fr);
   }
-  
-  .stat-card {
-    background-color: var(--bg-surface);
-    padding: var(--space-lg);
-    border-radius: var(--radius-md);
-    border: var(--border-subtle);
-    text-align: center;
-    transition: transform var(--transition-fast);
-  }
-  
-  .stat-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--primary);
-  }
-  
-  .stat-number {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--accent-cyan);
-    margin-bottom: var(--space-xs);
-  }
-  
-  .stat-label {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 0.25rem;
-  }
-  
-  .stat-description {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-  }
-  
-   /* CURSOS & BÚSQUEDA */
-  .courses-section {
-    padding: var(--space-2xl) var(--space-md);
-    background-color: rgba(15, 23, 42, 0.5);
-  }
-  
-  .courses-container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
-  .courses-filter-bar {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    margin-bottom: var(--space-xl);
-    background-color: var(--bg-surface);
-    padding: var(--space-md);
-    border-radius: var(--radius-md);
-    border: var(--border-subtle);
-  }
-  
-  .search-box {
-    flex: 1;
-  }
-  
-  .filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-  
-  .courses-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
-    margin-bottom: var(--space-2xl);
-  }
-  
-  .course-card {
-    background-color: var(--bg-surface);
-    border-radius: var(--radius-md);
-    border: var(--border-subtle);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: all var(--transition-fast);
-  }
-  
-  .course-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--primary);
-    box-shadow: var(--shadow-lg);
-  }
-  
-  .course-card-header {
-    position: relative;
-  }
-  
-  .course-thumbnail {
-    width: 100%;
-    object-fit: cover;
-  }
-  
-  .course-card-header .badge-category {
-    position: absolute;
-    top: var(--space-sm);
-    right: var(--space-sm);
-  }
-  
-  .course-card-body {
-    padding: var(--space-lg);
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .course-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--space-sm);
-  }
-  
-  .course-duration {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-  
-  .course-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.3;
-    margin-bottom: var(--space-xs);
-  }
-  
-  .course-description {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    margin-bottom: var(--space-md);
-    flex: 1;
-  }
-  
-  .course-instructor {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  
-  .instructor-avatar {
-    border-radius: 50%;
-  }
-  
-  .instructor-name {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-  
-  .course-card-footer {
-    padding: var(--space-md) var(--space-lg);
-    background-color: rgba(15, 23, 42, 0.4);
-    border-top: var(--border-subtle);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  
-  .price-amount {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--accent-green);
-  }
-  
-  .course-actions {
-    display: flex;
-    gap: var(--space-xs);
-  }
-  
-  /* PANEL CRUD ADMIN */
-  .admin-panel {
-    background-color: var(--bg-surface);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--primary);
-    padding: var(--space-lg);
-    box-shadow: var(--shadow-glow);
-  }
-  
-  .admin-panel-header {
-    margin-bottom: var(--space-lg);
-  }
-  
-  .admin-panel-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 0.25rem;
-  }
-  
-  .admin-panel-subtitle {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-  }
-  
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-sm);
-  }
-  
-  .form-actions {
-    display: flex;
-    gap: var(--space-sm);
-    margin-top: var(--space-md);
-  }
-  
-   /* BENEFICIOS / METODOLOGÍA */
-  .benefits-section {
-    padding: var(--space-2xl) var(--space-md);
-  }
-  
-  .benefits-container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
-  .benefits-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
-  }
-  
-  .benefit-card {
-    background-color: var(--bg-surface);
-    padding: var(--space-lg);
-    border-radius: var(--radius-md);
-    border: var(--border-subtle);
-  }
-  
-  .benefit-icon {
-    font-size: 2rem;
-    margin-bottom: var(--space-sm);
-  }
-  
-  .benefit-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: var(--space-xs);
-  }
-  
-  .benefit-description {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-  }
-  
-  /* TESTIMONIOS */
-  .testimonials-section {
-    padding: var(--space-2xl) var(--space-md);
-    background-color: rgba(30, 41, 59, 0.2);
-  }
-  
-  .testimonials-container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
+
   .testimonials-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
+    grid-template-columns: repeat(3, 1fr);
   }
-  
-  .testimonial-card {
-    background-color: var(--bg-surface);
-    padding: var(--space-lg);
-    border-radius: var(--radius-md);
-    border: var(--border-subtle);
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .testimonial-rating {
-    color: var(--accent-amber);
-    margin-bottom: var(--space-sm);
-  }
-  
-  .testimonial-quote {
-    font-size: 0.95rem;
-    font-style: italic;
-    color: var(--text-main);
-    margin-bottom: var(--space-md);
-    flex: 1;
-  }
-  
-  .testimonial-author {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-  }
-  
-  .author-avatar {
-    border-radius: 50%;
-  }
-  
-  .author-name {
-    font-style: normal;
-    font-weight: 700;
-    display: block;
-    font-size: 0.9rem;
-  }
-  
-  .author-role {
-    display: block;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-  
-  .author-location {
-    display: block;
-    font-size: 0.75rem;
-    color: var(--accent-cyan);
-  }
-  
-  /* REGISTRO / FORMULARIO LEAD */
-  .register-section {
-    padding: var(--space-2xl) var(--space-md);
-    background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(99, 102, 241, 0.1) 100%);
-  }
-  
-  .register-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-xl);
-  }
-  
-  .register-title {
-    font-size: 2rem;
-    font-weight: 800;
-    margin-bottom: var(--space-sm);
-  }
-  
-  .register-description {
-    color: var(--text-muted);
-    margin-bottom: var(--space-lg);
-  }
-  
-  .register-benefits-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    color: var(--accent-cyan);
-    font-weight: 600;
-  }
-  
-  .register-form-box {
-    background-color: var(--bg-surface);
-    padding: var(--space-lg);
-    border-radius: var(--radius-md);
-    border: var(--border-subtle);
-    box-shadow: var(--shadow-lg);
-  }
-  
-  .form-title {
-    font-size: 1.25rem;
-    margin-bottom: var(--space-md);
-  }
-  
-  .checkbox-group {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-xs);
-  }
-  
-  .checkbox-label {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-  
-  .link-inline {
-    text-decoration: underline;
-  }
-  
-   /* FOOTER */
-  .main-footer {
-    background-color: #090d16;
-    border-top: var(--border-subtle);
-    padding: var(--space-2xl) var(--space-md) var(--space-lg);
-  }
-  
-  .footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
+
   .footer-top {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xl);
-    margin-bottom: var(--space-2xl);
+    flex-direction: row;
+    justify-content: space-between;
   }
-  
-  .footer-tagline {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    margin-top: var(--space-xs);
-    max-width: 300px;
-  }
-  
-  .footer-links-group {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-lg);
-  }
-  
-  .footer-heading {
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: var(--space-sm);
-    color: var(--text-main);
-  }
-  
-  .footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-  
-  .footer-link {
-    color: var(--text-muted);
-    font-size: 0.875rem;
-  }
-  
-  .footer-link:hover {
-    color: var(--text-main);
-  }
-  
-  .footer-bottom {
-    border-top: var(--border-subtle);
-    padding-top: var(--space-md);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    align-items: center;
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-  
-  .footer-legal {
-    display: flex;
-    gap: var(--space-md);
-  }
-  
-  .footer-legal-link {
-    color: var(--text-muted);
-  }
-  
-  /* ==========================================================================
-      5. BOTÓN FLOTANTE DE WHATSAPP (Mobile First / Fixed)
-     ========================================================================== */
+
+  /* Ocultar botón flotante de WhatsApp en Desktop (Opcional, o mantenerlo más discreto) */
   .whatsapp-float {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 999;
-    width: 56px;
-    height: 56px;
-    background-color: var(--accent-green);
-    color: #ffffff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
-    transition: transform var(--transition-fast), background-color var(--transition-fast);
-    text-decoration: none;
+    bottom: 30px;
+    right: 30px;
   }
-  
-  .whatsapp-float:hover {
-    background-color: var(--accent-green-hover);
-    color: #ffffff;
-    transform: scale(1.08);
-  }
-  
-  .whatsapp-icon {
-    width: 30px;
-    height: 30px;
-    fill: currentColor;
-  }
-  
-  /* ==========================================================================
-      6. RESPONSIVE / MEDIA QUERIES
-     ========================================================================== */
-  
-  /* Breakpoint 1: Tablet / Desktop Medio (Min-width: 768px) */
-  @media (min-width: 768px) {
-    .main-nav {
-      display: block;
-    }
-  
-    .nav-list {
-      display: flex;
-      gap: var(--space-md);
-    }
-  
-    .nav-link {
-      color: var(--text-muted);
-      font-weight: 500;
-      font-size: 0.9rem;
-    }
-  
-    .nav-link:hover {
-      color: var(--text-main);
-    }
-  
-    .hero-title {
-      font-size: 3rem;
-    }
-  
-    .hero-actions {
-      flex-direction: row;
-    }
-  
-    .stats-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  
-    .courses-filter-bar {
-      flex-direction: row;
-      align-items: center;
-    }
-  
-    .filter-group {
-      flex-direction: row;
-    }
-  
-    .courses-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  
-    .form-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  
-    .full-width {
-      grid-column: span 2;
-    }
-  
-    .benefits-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  
-    .testimonials-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  
-    .register-container {
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-    }
-  
-    .footer-links-group {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  
-    .footer-bottom {
-      flex-direction: row;
-      justify-content: space-between;
-    }
-  }
-  
-  /* Breakpoint 2: Desktop Grande (Min-width: 1024px) */
-  @media (min-width: 1024px) {
-    .hero-container {
-      flex-direction: row;
-      align-items: center;
-    }
-  
-    .hero-content {
-      flex: 1;
-    }
-  
-    .hero-media {
-      flex: 1;
-    }
-  
-    .hero-title {
-      font-size: 3.5rem;
-    }
-  
-    .stats-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  
-    .courses-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  
-    .benefits-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  
-    .testimonials-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  
-    .footer-top {
-      flex-direction: row;
-      justify-content: space-between;
-    }
-  }
+}
